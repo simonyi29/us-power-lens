@@ -1,0 +1,368 @@
+{
+  "dataset": {
+    "as_of": "2024 FY mock close",
+    "currency": "USD",
+    "sources": [
+      "PUDL-style static sample",
+      "EIA-860 plant and utility shape",
+      "EIA-923 generation and fuel shape",
+      "EPA CEMS-style emissions shape"
+    ],
+    "note": "This file is a hand-curated mock dataset for product prototyping. Values are directional and not investment-grade."
+  },
+  "utilities": [
+    {
+      "id": "nextera-energy",
+      "utility_id_pudl": 14328,
+      "utility_id_eia": 6452,
+      "name": "NextEra Energy",
+      "chinese_name": "新纪元能源",
+      "ticker": "NEE",
+      "primary_state": "FL",
+      "region": "FRCC / Southeast / ERCOT / WECC",
+      "service_territory": "Florida Power & Light plus contracted renewable generation across the US",
+      "ownership": "Investor-owned utility and independent power producer",
+      "risk_level": "中",
+      "capacity_mw": 72080,
+      "net_generation_mwh": 232400000,
+      "co2_tons": 54800000,
+      "so2_tons": 7200,
+      "nox_tons": 33800,
+      "heat_rate_mmbtu_per_mwh": 7.2,
+      "summary": "以 Florida Power & Light 稳定负荷为底座，同时拥有全美规模领先的风光资产组合。",
+      "trend_summary": "2020-2024 年净发电量保持温和增长，燃气仍是调峰主力，但风光装机贡献持续抬升。",
+      "investment_view": "核心看点是受监管公用事业现金流与可再生开发平台的双重估值；需要跟踪电网投资回收和利率敏感性。",
+      "fuel_mix": [
+        { "fuel": "Gas", "zh": "燃气", "share": 42, "capacity_mw": 30200 },
+        { "fuel": "Solar", "zh": "太阳能", "share": 19, "capacity_mw": 13695 },
+        { "fuel": "Wind", "zh": "风电", "share": 17, "capacity_mw": 12235 },
+        { "fuel": "Nuclear", "zh": "核电", "share": 16, "capacity_mw": 11530 },
+        { "fuel": "Other", "zh": "其他", "share": 6, "capacity_mw": 4420 }
+      ],
+      "annual_metrics": [
+        { "year": 2020, "capacity_mw": 61200, "net_generation_mwh": 206000000, "co2_tons": 57500000, "so2_tons": 10500, "nox_tons": 39400, "heat_rate_mmbtu_per_mwh": 7.8 },
+        { "year": 2021, "capacity_mw": 64600, "net_generation_mwh": 214500000, "co2_tons": 58200000, "so2_tons": 9300, "nox_tons": 38600, "heat_rate_mmbtu_per_mwh": 7.6 },
+        { "year": 2022, "capacity_mw": 68150, "net_generation_mwh": 222800000, "co2_tons": 56900000, "so2_tons": 8400, "nox_tons": 36100, "heat_rate_mmbtu_per_mwh": 7.4 },
+        { "year": 2023, "capacity_mw": 70420, "net_generation_mwh": 228100000, "co2_tons": 55800000, "so2_tons": 7900, "nox_tons": 34800, "heat_rate_mmbtu_per_mwh": 7.3 },
+        { "year": 2024, "capacity_mw": 72080, "net_generation_mwh": 232400000, "co2_tons": 54800000, "so2_tons": 7200, "nox_tons": 33800, "heat_rate_mmbtu_per_mwh": 7.2 }
+      ],
+      "data_notes": [
+        "utility_id_pudl and utility_id_eia are provided to mirror future PUDL joins.",
+        "Renewable capacity includes owned and contracted development assets in this prototype."
+      ],
+      "risks": [
+        "Higher financing cost can pressure renewable project economics.",
+        "Florida storm hardening capex requires regulator support."
+      ],
+      "opportunities": [
+        "Solar plus storage additions reduce system fuel-cost volatility.",
+        "Grid modernization capex can expand regulated rate base."
+      ]
+    },
+    {
+      "id": "duke-energy",
+      "utility_id_pudl": 4102,
+      "utility_id_eia": 5416,
+      "name": "Duke Energy",
+      "chinese_name": "杜克能源",
+      "ticker": "DUK",
+      "primary_state": "NC",
+      "region": "Carolinas / Florida / Midwest",
+      "service_territory": "Carolinas, Florida, Ohio, Kentucky and Indiana regulated service territories",
+      "ownership": "Investor-owned utility",
+      "risk_level": "中高",
+      "capacity_mw": 54820,
+      "net_generation_mwh": 198700000,
+      "co2_tons": 78900000,
+      "so2_tons": 32500,
+      "nox_tons": 51800,
+      "heat_rate_mmbtu_per_mwh": 8.9,
+      "summary": "大型受监管公用事业，核电和燃气提供稳定基荷，煤电退役节奏仍是减排曲线的关键变量。",
+      "trend_summary": "煤电占比下降带动 SO2 和 NOx 下行，但系统 CO2 强度仍高于低碳同业。",
+      "investment_view": "关注点在于煤电退役、核电延寿、输配电投资与客户电价承受能力之间的平衡。",
+      "fuel_mix": [
+        { "fuel": "Gas", "zh": "燃气", "share": 36, "capacity_mw": 19735 },
+        { "fuel": "Nuclear", "zh": "核电", "share": 28, "capacity_mw": 15350 },
+        { "fuel": "Coal", "zh": "煤电", "share": 21, "capacity_mw": 11510 },
+        { "fuel": "Solar", "zh": "太阳能", "share": 9, "capacity_mw": 4935 },
+        { "fuel": "Hydro", "zh": "水电", "share": 6, "capacity_mw": 3290 }
+      ],
+      "annual_metrics": [
+        { "year": 2020, "capacity_mw": 53200, "net_generation_mwh": 187500000, "co2_tons": 84500000, "so2_tons": 52100, "nox_tons": 67200, "heat_rate_mmbtu_per_mwh": 9.6 },
+        { "year": 2021, "capacity_mw": 53780, "net_generation_mwh": 191300000, "co2_tons": 82800000, "so2_tons": 46300, "nox_tons": 62800, "heat_rate_mmbtu_per_mwh": 9.4 },
+        { "year": 2022, "capacity_mw": 54130, "net_generation_mwh": 195600000, "co2_tons": 81200000, "so2_tons": 40100, "nox_tons": 58700, "heat_rate_mmbtu_per_mwh": 9.2 },
+        { "year": 2023, "capacity_mw": 54510, "net_generation_mwh": 197900000, "co2_tons": 80100000, "so2_tons": 35800, "nox_tons": 54900, "heat_rate_mmbtu_per_mwh": 9.0 },
+        { "year": 2024, "capacity_mw": 54820, "net_generation_mwh": 198700000, "co2_tons": 78900000, "so2_tons": 32500, "nox_tons": 51800, "heat_rate_mmbtu_per_mwh": 8.9 }
+      ],
+      "data_notes": [
+        "Coal retirement timing is simplified into a portfolio-level metric path.",
+        "Nuclear capacity is represented at utility aggregation level."
+      ],
+      "risks": [
+        "Coal ash and legacy fossil remediation can create non-fuel cost pressure.",
+        "Regulatory lag matters when capex and storm costs rise quickly."
+      ],
+      "opportunities": [
+        "Nuclear fleet reliability supports clean firm generation premium.",
+        "Carolinas load growth can support transmission and generation additions."
+      ]
+    },
+    {
+      "id": "dominion-energy",
+      "utility_id_pudl": 5187,
+      "utility_id_eia": 19876,
+      "name": "Dominion Energy",
+      "chinese_name": "多米宁能源",
+      "ticker": "D",
+      "primary_state": "VA",
+      "region": "PJM / Virginia / Carolinas",
+      "service_territory": "Virginia, North Carolina and contracted generation in PJM",
+      "ownership": "Investor-owned utility",
+      "risk_level": "中",
+      "capacity_mw": 31960,
+      "net_generation_mwh": 111800000,
+      "co2_tons": 32200000,
+      "so2_tons": 9800,
+      "nox_tons": 24700,
+      "heat_rate_mmbtu_per_mwh": 7.7,
+      "summary": "弗吉尼亚数据中心负荷增长明显，燃气、核电、海上风电和输电投资共同决定中期资本开支路径。",
+      "trend_summary": "负荷增长带动发电量上升，燃气机组利用率较高；低碳增量有望缓释 CO2 强度。",
+      "investment_view": "重点是 PJM 容量价值、数据中心负荷确定性、海上风电执行风险和电价审查。",
+      "fuel_mix": [
+        { "fuel": "Gas", "zh": "燃气", "share": 45, "capacity_mw": 14380 },
+        { "fuel": "Nuclear", "zh": "核电", "share": 24, "capacity_mw": 7670 },
+        { "fuel": "Solar", "zh": "太阳能", "share": 16, "capacity_mw": 5115 },
+        { "fuel": "Coal", "zh": "煤电", "share": 8, "capacity_mw": 2555 },
+        { "fuel": "Hydro", "zh": "水电", "share": 7, "capacity_mw": 2240 }
+      ],
+      "annual_metrics": [
+        { "year": 2020, "capacity_mw": 29500, "net_generation_mwh": 98600000, "co2_tons": 33700000, "so2_tons": 15600, "nox_tons": 28900, "heat_rate_mmbtu_per_mwh": 8.2 },
+        { "year": 2021, "capacity_mw": 30140, "net_generation_mwh": 101900000, "co2_tons": 33300000, "so2_tons": 14100, "nox_tons": 27800, "heat_rate_mmbtu_per_mwh": 8.0 },
+        { "year": 2022, "capacity_mw": 30990, "net_generation_mwh": 106400000, "co2_tons": 32900000, "so2_tons": 12600, "nox_tons": 26400, "heat_rate_mmbtu_per_mwh": 7.9 },
+        { "year": 2023, "capacity_mw": 31580, "net_generation_mwh": 109600000, "co2_tons": 32600000, "so2_tons": 10900, "nox_tons": 25300, "heat_rate_mmbtu_per_mwh": 7.8 },
+        { "year": 2024, "capacity_mw": 31960, "net_generation_mwh": 111800000, "co2_tons": 32200000, "so2_tons": 9800, "nox_tons": 24700, "heat_rate_mmbtu_per_mwh": 7.7 }
+      ],
+      "data_notes": [
+        "Data center load sensitivity is represented qualitatively in this prototype.",
+        "Offshore wind is included in forward narrative, not in current generation metrics."
+      ],
+      "risks": [
+        "Large project execution risk can affect allowed returns and customer bills.",
+        "PJM capacity market volatility affects planning assumptions."
+      ],
+      "opportunities": [
+        "Data center demand can support durable load growth.",
+        "Transmission expansion provides regulated investment runway."
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "id": "turkey-point",
+      "plant_id_pudl": 7842,
+      "plant_id_eia": 6045,
+      "utility_id_pudl": 14328,
+      "utility_id_eia": 6452,
+      "utility_name": "NextEra Energy",
+      "name": "Turkey Point",
+      "chinese_name": "Turkey Point 核电站",
+      "state": "FL",
+      "balancing_authority_code_eia": "FPL",
+      "primary_fuel": "Nuclear",
+      "energy_source_code_1": "NUC",
+      "fuel_mix_summary": "核电 / 双机组",
+      "technology_description": "Nuclear steam turbine",
+      "capacity_mw": 3300,
+      "net_generation_mwh": 25700000,
+      "co2_tons": 18000,
+      "so2_tons": 18,
+      "nox_tons": 42,
+      "heat_rate_mmbtu_per_mwh": 10.4,
+      "risk_level": "低",
+      "summary": "高容量因子核电资产，为佛州系统提供低碳基荷和可靠性价值。",
+      "trend_summary": "近五年净发电量稳定，排放主要来自辅助燃料与启停口径。",
+      "annual_metrics": [
+        { "year": 2020, "capacity_mw": 3300, "net_generation_mwh": 24500000, "co2_tons": 23000, "so2_tons": 22, "nox_tons": 51, "heat_rate_mmbtu_per_mwh": 10.6 },
+        { "year": 2021, "capacity_mw": 3300, "net_generation_mwh": 24900000, "co2_tons": 21000, "so2_tons": 20, "nox_tons": 47, "heat_rate_mmbtu_per_mwh": 10.5 },
+        { "year": 2022, "capacity_mw": 3300, "net_generation_mwh": 25200000, "co2_tons": 20000, "so2_tons": 19, "nox_tons": 45, "heat_rate_mmbtu_per_mwh": 10.5 },
+        { "year": 2023, "capacity_mw": 3300, "net_generation_mwh": 25500000, "co2_tons": 19000, "so2_tons": 18, "nox_tons": 43, "heat_rate_mmbtu_per_mwh": 10.4 },
+        { "year": 2024, "capacity_mw": 3300, "net_generation_mwh": 25700000, "co2_tons": 18000, "so2_tons": 18, "nox_tons": 42, "heat_rate_mmbtu_per_mwh": 10.4 }
+      ],
+      "data_notes": [
+        "Plant-level emissions are directional and include auxiliary fuel convention in this mock."
+      ],
+      "risks": [
+        "Outage duration drives replacement power exposure.",
+        "License renewal and safety capex remain key watch items."
+      ],
+      "opportunities": [
+        "Clean firm generation value rises as solar penetration increases."
+      ]
+    },
+    {
+      "id": "edwardsport",
+      "plant_id_pudl": 11592,
+      "plant_id_eia": 59640,
+      "utility_id_pudl": 4102,
+      "utility_id_eia": 5416,
+      "utility_name": "Duke Energy",
+      "name": "Edwardsport IGCC",
+      "chinese_name": "Edwardsport 煤气化联合循环电站",
+      "state": "IN",
+      "balancing_authority_code_eia": "MISO",
+      "primary_fuel": "Coal",
+      "energy_source_code_1": "BIT",
+      "fuel_mix_summary": "煤气化 / CC",
+      "technology_description": "Integrated gasification combined cycle",
+      "capacity_mw": 618,
+      "net_generation_mwh": 3530000,
+      "co2_tons": 3510000,
+      "so2_tons": 1850,
+      "nox_tons": 1210,
+      "heat_rate_mmbtu_per_mwh": 10.8,
+      "risk_level": "高",
+      "summary": "煤气化联合循环资产具备技术示范属性，但碳强度和运营复杂度高。",
+      "trend_summary": "发电量波动，排放强度高于燃气 CC，经济性取决于调度、燃料和环保成本。",
+      "annual_metrics": [
+        { "year": 2020, "capacity_mw": 618, "net_generation_mwh": 3160000, "co2_tons": 3370000, "so2_tons": 2380, "nox_tons": 1440, "heat_rate_mmbtu_per_mwh": 11.5 },
+        { "year": 2021, "capacity_mw": 618, "net_generation_mwh": 3310000, "co2_tons": 3460000, "so2_tons": 2210, "nox_tons": 1360, "heat_rate_mmbtu_per_mwh": 11.2 },
+        { "year": 2022, "capacity_mw": 618, "net_generation_mwh": 3400000, "co2_tons": 3490000, "so2_tons": 2050, "nox_tons": 1290, "heat_rate_mmbtu_per_mwh": 11.0 },
+        { "year": 2023, "capacity_mw": 618, "net_generation_mwh": 3480000, "co2_tons": 3520000, "so2_tons": 1930, "nox_tons": 1240, "heat_rate_mmbtu_per_mwh": 10.9 },
+        { "year": 2024, "capacity_mw": 618, "net_generation_mwh": 3530000, "co2_tons": 3510000, "so2_tons": 1850, "nox_tons": 1210, "heat_rate_mmbtu_per_mwh": 10.8 }
+      ],
+      "data_notes": [
+        "Fuel code BIT is used as a simplified representative coal feedstock."
+      ],
+      "risks": [
+        "CO2 compliance cost and dispatch risk are elevated.",
+        "Complex technology can lift maintenance capex."
+      ],
+      "opportunities": [
+        "Could retain capacity value if reliability markets tighten."
+      ]
+    },
+    {
+      "id": "greensville",
+      "plant_id_pudl": 14376,
+      "plant_id_eia": 58111,
+      "utility_id_pudl": 5187,
+      "utility_id_eia": 19876,
+      "utility_name": "Dominion Energy",
+      "name": "Greensville County Power Station",
+      "chinese_name": "Greensville County 燃气电站",
+      "state": "VA",
+      "balancing_authority_code_eia": "PJM",
+      "primary_fuel": "Gas",
+      "energy_source_code_1": "NG",
+      "fuel_mix_summary": "燃气 / 联合循环",
+      "technology_description": "Natural gas fired combined cycle",
+      "capacity_mw": 1588,
+      "net_generation_mwh": 11300000,
+      "co2_tons": 4410000,
+      "so2_tons": 115,
+      "nox_tons": 1440,
+      "heat_rate_mmbtu_per_mwh": 6.9,
+      "risk_level": "中",
+      "summary": "高效率燃气联合循环机组，是 Dominion 服务数据中心负荷和 PJM 峰谷平衡的重要资产。",
+      "trend_summary": "发电量随负荷增长抬升，热耗率保持较优，但 CO2 绝对排放随利用小时上行。",
+      "annual_metrics": [
+        { "year": 2020, "capacity_mw": 1588, "net_generation_mwh": 9300000, "co2_tons": 3720000, "so2_tons": 135, "nox_tons": 1580, "heat_rate_mmbtu_per_mwh": 7.2 },
+        { "year": 2021, "capacity_mw": 1588, "net_generation_mwh": 9860000, "co2_tons": 3900000, "so2_tons": 130, "nox_tons": 1540, "heat_rate_mmbtu_per_mwh": 7.1 },
+        { "year": 2022, "capacity_mw": 1588, "net_generation_mwh": 10400000, "co2_tons": 4140000, "so2_tons": 125, "nox_tons": 1500, "heat_rate_mmbtu_per_mwh": 7.0 },
+        { "year": 2023, "capacity_mw": 1588, "net_generation_mwh": 10900000, "co2_tons": 4300000, "so2_tons": 119, "nox_tons": 1470, "heat_rate_mmbtu_per_mwh": 6.9 },
+        { "year": 2024, "capacity_mw": 1588, "net_generation_mwh": 11300000, "co2_tons": 4410000, "so2_tons": 115, "nox_tons": 1440, "heat_rate_mmbtu_per_mwh": 6.9 }
+      ],
+      "data_notes": [
+        "Heat-rate path is simplified to show high-efficiency CCGT economics."
+      ],
+      "risks": [
+        "Gas price volatility and pipeline constraints affect dispatch margin."
+      ],
+      "opportunities": [
+        "Flexible generation can monetize reliability needs around renewables."
+      ]
+    },
+    {
+      "id": "babcock-ranch-solar",
+      "plant_id_pudl": 17140,
+      "plant_id_eia": 60462,
+      "utility_id_pudl": 14328,
+      "utility_id_eia": 6452,
+      "utility_name": "NextEra Energy",
+      "name": "Babcock Ranch Solar Energy Center",
+      "chinese_name": "Babcock Ranch 太阳能电站",
+      "state": "FL",
+      "balancing_authority_code_eia": "FPL",
+      "primary_fuel": "Solar",
+      "energy_source_code_1": "SUN",
+      "fuel_mix_summary": "太阳能 / PV",
+      "technology_description": "Solar photovoltaic",
+      "capacity_mw": 75,
+      "net_generation_mwh": 179000,
+      "co2_tons": 0,
+      "so2_tons": 0,
+      "nox_tons": 0,
+      "heat_rate_mmbtu_per_mwh": 0,
+      "risk_level": "低",
+      "summary": "佛州公用事业太阳能资产样本，适合观察容量因子、零燃料成本和系统消纳。",
+      "trend_summary": "发电量随资源年景小幅波动，排放为零，价值取决于白天负荷匹配和储能配置。",
+      "annual_metrics": [
+        { "year": 2020, "capacity_mw": 75, "net_generation_mwh": 166000, "co2_tons": 0, "so2_tons": 0, "nox_tons": 0, "heat_rate_mmbtu_per_mwh": 0 },
+        { "year": 2021, "capacity_mw": 75, "net_generation_mwh": 171000, "co2_tons": 0, "so2_tons": 0, "nox_tons": 0, "heat_rate_mmbtu_per_mwh": 0 },
+        { "year": 2022, "capacity_mw": 75, "net_generation_mwh": 174000, "co2_tons": 0, "so2_tons": 0, "nox_tons": 0, "heat_rate_mmbtu_per_mwh": 0 },
+        { "year": 2023, "capacity_mw": 75, "net_generation_mwh": 177000, "co2_tons": 0, "so2_tons": 0, "nox_tons": 0, "heat_rate_mmbtu_per_mwh": 0 },
+        { "year": 2024, "capacity_mw": 75, "net_generation_mwh": 179000, "co2_tons": 0, "so2_tons": 0, "nox_tons": 0, "heat_rate_mmbtu_per_mwh": 0 }
+      ],
+      "data_notes": [
+        "Solar generation is represented at annual net generation level."
+      ],
+      "risks": [
+        "Midday price cannibalization can reduce merchant value."
+      ],
+      "opportunities": [
+        "Storage pairing can lift capacity contribution."
+      ]
+    },
+    {
+      "id": "wheatridge",
+      "plant_id_pudl": 18122,
+      "plant_id_eia": 61651,
+      "utility_id_pudl": 5187,
+      "utility_id_eia": 19876,
+      "utility_name": "Dominion Energy",
+      "name": "Wheatridge Renewable Energy Facility",
+      "chinese_name": "Wheatridge 风光储项目",
+      "state": "OR",
+      "balancing_authority_code_eia": "PACW",
+      "primary_fuel": "Wind",
+      "energy_source_code_1": "WND",
+      "fuel_mix_summary": "风电 / 光伏 / 储能",
+      "technology_description": "Hybrid wind solar battery facility",
+      "capacity_mw": 500,
+      "net_generation_mwh": 1420000,
+      "co2_tons": 0,
+      "so2_tons": 0,
+      "nox_tons": 0,
+      "heat_rate_mmbtu_per_mwh": 0,
+      "risk_level": "中",
+      "summary": "混合可再生项目样本，用于观察多技术组合对发电曲线和容量价值的改善。",
+      "trend_summary": "装机爬坡后发电量稳定，储能有助于改善出力形状但不直接增加 MWh 统计。",
+      "annual_metrics": [
+        { "year": 2020, "capacity_mw": 300, "net_generation_mwh": 640000, "co2_tons": 0, "so2_tons": 0, "nox_tons": 0, "heat_rate_mmbtu_per_mwh": 0 },
+        { "year": 2021, "capacity_mw": 420, "net_generation_mwh": 1080000, "co2_tons": 0, "so2_tons": 0, "nox_tons": 0, "heat_rate_mmbtu_per_mwh": 0 },
+        { "year": 2022, "capacity_mw": 500, "net_generation_mwh": 1360000, "co2_tons": 0, "so2_tons": 0, "nox_tons": 0, "heat_rate_mmbtu_per_mwh": 0 },
+        { "year": 2023, "capacity_mw": 500, "net_generation_mwh": 1400000, "co2_tons": 0, "so2_tons": 0, "nox_tons": 0, "heat_rate_mmbtu_per_mwh": 0 },
+        { "year": 2024, "capacity_mw": 500, "net_generation_mwh": 1420000, "co2_tons": 0, "so2_tons": 0, "nox_tons": 0, "heat_rate_mmbtu_per_mwh": 0 }
+      ],
+      "data_notes": [
+        "Hybrid storage is shown in technology description, not separated into charge/discharge records."
+      ],
+      "risks": [
+        "Interconnection congestion and curtailment affect realized generation."
+      ],
+      "opportunities": [
+        "Hybrid profile can capture higher capacity and ancillary-service value."
+      ]
+    }
+  ]
+}
