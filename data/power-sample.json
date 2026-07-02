@@ -47,16 +47,16 @@
         { "year": 2024, "capacity_mw": 72080, "net_generation_mwh": 232400000, "co2_tons": 54800000, "so2_tons": 7200, "nox_tons": 33800, "heat_rate_mmbtu_per_mwh": 7.2 }
       ],
       "data_notes": [
-        "utility_id_pudl and utility_id_eia are provided to mirror future PUDL joins.",
-        "Renewable capacity includes owned and contracted development assets in this prototype."
+        "公司 ID 保留 PUDL 与 EIA 两套口径，方便后续接入真实数据时做映射。",
+        "可再生装机在样例中合并展示自有与签约开发资产，仅用于说明交付字段。"
       ],
       "risks": [
-        "Higher financing cost can pressure renewable project economics.",
-        "Florida storm hardening capex requires regulator support."
+        "融资成本上行可能压缩可再生项目收益率。",
+        "佛州电网抗风暴投资需要监管机构持续支持。"
       ],
       "opportunities": [
-        "Solar plus storage additions reduce system fuel-cost volatility.",
-        "Grid modernization capex can expand regulated rate base."
+        "光伏加储能扩张有助于降低系统燃料成本波动。",
+        "电网现代化投资有机会扩大受监管资产基础。"
       ]
     },
     {
@@ -95,16 +95,16 @@
         { "year": 2024, "capacity_mw": 54820, "net_generation_mwh": 198700000, "co2_tons": 78900000, "so2_tons": 32500, "nox_tons": 51800, "heat_rate_mmbtu_per_mwh": 8.9 }
       ],
       "data_notes": [
-        "Coal retirement timing is simplified into a portfolio-level metric path.",
-        "Nuclear capacity is represented at utility aggregation level."
+        "煤电退役节奏在样例中简化为公司组合层面的指标路径。",
+        "核电装机以公司聚合口径展示，正式交付需拆到电厂与机组层级。"
       ],
       "risks": [
-        "Coal ash and legacy fossil remediation can create non-fuel cost pressure.",
-        "Regulatory lag matters when capex and storm costs rise quickly."
+        "煤灰处理和存量化石资产修复可能形成非燃料成本压力。",
+        "资本开支和极端天气成本快速上升时，监管滞后会影响现金流。"
       ],
       "opportunities": [
-        "Nuclear fleet reliability supports clean firm generation premium.",
-        "Carolinas load growth can support transmission and generation additions."
+        "核电机组可靠性支撑低碳稳定电源溢价。",
+        "卡罗来纳地区负荷增长可支持输电和新增电源投资。"
       ]
     },
     {
@@ -143,16 +143,16 @@
         { "year": 2024, "capacity_mw": 31960, "net_generation_mwh": 111800000, "co2_tons": 32200000, "so2_tons": 9800, "nox_tons": 24700, "heat_rate_mmbtu_per_mwh": 7.7 }
       ],
       "data_notes": [
-        "Data center load sensitivity is represented qualitatively in this prototype.",
-        "Offshore wind is included in forward narrative, not in current generation metrics."
+        "数据中心负荷敏感性在样例中以定性方式呈现。",
+        "海上风电进入前瞻叙事，但未计入当前发电量指标。"
       ],
       "risks": [
-        "Large project execution risk can affect allowed returns and customer bills.",
-        "PJM capacity market volatility affects planning assumptions."
+        "大型项目执行风险可能影响准许收益率和客户电价。",
+        "PJM 容量市场波动会影响中长期规划假设。"
       ],
       "opportunities": [
-        "Data center demand can support durable load growth.",
-        "Transmission expansion provides regulated investment runway."
+        "数据中心需求有望支撑较持久的负荷增长。",
+        "输电扩张提供受监管投资空间。"
       ]
     }
   ],
@@ -189,14 +189,14 @@
         { "year": 2024, "capacity_mw": 3300, "net_generation_mwh": 25700000, "co2_tons": 18000, "so2_tons": 18, "nox_tons": 42, "heat_rate_mmbtu_per_mwh": 10.4 }
       ],
       "data_notes": [
-        "Plant-level emissions are directional and include auxiliary fuel convention in this mock."
+        "电厂级排放为方向性样例，并包含辅助燃料口径。"
       ],
       "risks": [
-        "Outage duration drives replacement power exposure.",
-        "License renewal and safety capex remain key watch items."
+        "停机检修时间会影响替代购电风险。",
+        "牌照延续和安全资本开支仍需重点跟踪。"
       ],
       "opportunities": [
-        "Clean firm generation value rises as solar penetration increases."
+        "随着太阳能渗透率提高，低碳稳定电源价值可能上升。"
       ]
     },
     {
@@ -231,14 +231,14 @@
         { "year": 2024, "capacity_mw": 618, "net_generation_mwh": 3530000, "co2_tons": 3510000, "so2_tons": 1850, "nox_tons": 1210, "heat_rate_mmbtu_per_mwh": 10.8 }
       ],
       "data_notes": [
-        "Fuel code BIT is used as a simplified representative coal feedstock."
+        "燃料代码 BIT 在样例中代表简化后的烟煤口径。"
       ],
       "risks": [
-        "CO2 compliance cost and dispatch risk are elevated.",
-        "Complex technology can lift maintenance capex."
+        "CO2 合规成本和调度风险较高。",
+        "复杂技术路线可能推高维护资本开支。"
       ],
       "opportunities": [
-        "Could retain capacity value if reliability markets tighten."
+        "若可靠性市场趋紧，该资产仍可能保留容量价值。"
       ]
     },
     {
@@ -273,13 +273,13 @@
         { "year": 2024, "capacity_mw": 1588, "net_generation_mwh": 11300000, "co2_tons": 4410000, "so2_tons": 115, "nox_tons": 1440, "heat_rate_mmbtu_per_mwh": 6.9 }
       ],
       "data_notes": [
-        "Heat-rate path is simplified to show high-efficiency CCGT economics."
+        "热耗率路径用于展示高效率燃气联合循环机组的经济性。"
       ],
       "risks": [
-        "Gas price volatility and pipeline constraints affect dispatch margin."
+        "燃气价格波动和管道约束会影响调度利润。"
       ],
       "opportunities": [
-        "Flexible generation can monetize reliability needs around renewables."
+        "灵活出力可在高可再生渗透场景中变现可靠性需求。"
       ]
     },
     {
@@ -314,13 +314,13 @@
         { "year": 2024, "capacity_mw": 75, "net_generation_mwh": 179000, "co2_tons": 0, "so2_tons": 0, "nox_tons": 0, "heat_rate_mmbtu_per_mwh": 0 }
       ],
       "data_notes": [
-        "Solar generation is represented at annual net generation level."
+        "太阳能发电以年度净发电量口径展示。"
       ],
       "risks": [
-        "Midday price cannibalization can reduce merchant value."
+        "午间电价被同类资源压低时，市场化收益可能下降。"
       ],
       "opportunities": [
-        "Storage pairing can lift capacity contribution."
+        "配储可提高容量贡献和出力可控性。"
       ]
     },
     {
@@ -355,13 +355,13 @@
         { "year": 2024, "capacity_mw": 500, "net_generation_mwh": 1420000, "co2_tons": 0, "so2_tons": 0, "nox_tons": 0, "heat_rate_mmbtu_per_mwh": 0 }
       ],
       "data_notes": [
-        "Hybrid storage is shown in technology description, not separated into charge/discharge records."
+        "混合储能仅在技术描述中展示，未拆分充放电记录。"
       ],
       "risks": [
-        "Interconnection congestion and curtailment affect realized generation."
+        "并网拥塞和弃风弃光会影响实际发电量。"
       ],
       "opportunities": [
-        "Hybrid profile can capture higher capacity and ancillary-service value."
+        "风光储组合有机会获得更高容量价值和辅助服务收益。"
       ]
     }
   ]

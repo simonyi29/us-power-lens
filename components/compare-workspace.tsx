@@ -34,6 +34,7 @@ export function CompareWorkspace({ rows, initialIds }: CompareWorkspaceProps) {
     [rows, selectedIds]
   );
   const selectedSummary = useMemo(() => getCompareSummary(selectedRows), [selectedRows]);
+  const canGenerateReport = selectedRows.length >= 2;
 
   const chartData = selectedRows.map((row) => ({
     name: row.chinese_name.replace("能源", ""),
@@ -63,19 +64,30 @@ export function CompareWorkspace({ rows, initialIds }: CompareWorkspaceProps) {
       <SelectedSummaryBar
         title="当前对比摘要"
         summary={selectedSummary}
-        status={selectedRows.length < 2 ? "至少选择 2 个对象" : "可生成报告"}
+        status={canGenerateReport ? "可生成报告" : "至少选择 2 个对象"}
       >
-        <Link
-          href={`/report?ids=${encodeURIComponent(selectedIds.join(","))}`}
-          className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-accent px-4 text-sm font-medium text-white hover:bg-[#0e5a52] xl:w-auto"
-        >
-          <FileText className="size-4" aria-hidden="true" />
-          生成报告
-        </Link>
+        {canGenerateReport ? (
+          <Link
+            href={`/report?ids=${encodeURIComponent(selectedIds.join(","))}`}
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-accent px-4 text-sm font-medium text-white hover:bg-[#0e5a52] xl:w-auto"
+          >
+            <FileText className="size-4" aria-hidden="true" />
+            生成报告
+          </Link>
+        ) : (
+          <button
+            type="button"
+            disabled
+            className="inline-flex h-10 w-full cursor-not-allowed items-center justify-center gap-2 rounded-md bg-muted/25 px-4 text-sm font-medium text-muted xl:w-auto"
+          >
+            <FileText className="size-4" aria-hidden="true" />
+            生成报告
+          </button>
+        )}
       </SelectedSummaryBar>
 
-      <section className="grid gap-5 xl:grid-cols-[360px_1fr]">
-        <div className="rounded-md border border-line bg-white/90">
+      <section className="grid min-w-0 gap-5 xl:grid-cols-[360px_minmax(0,1fr)]">
+        <div className="min-w-0 rounded-md border border-line bg-white/90">
           <div className="border-b border-line p-4">
             <h2 className="text-sm font-semibold text-ink">选择对象</h2>
             <p className="mt-1 text-xs text-muted">当前选择 {selectedRows.length} 个对象</p>
@@ -112,8 +124,8 @@ export function CompareWorkspace({ rows, initialIds }: CompareWorkspaceProps) {
           </div>
         </div>
 
-        <div className="space-y-5">
-          <section className="rounded-md border border-line bg-white/90 p-4">
+        <div className="min-w-0 space-y-5">
+          <section className="min-w-0 rounded-md border border-line bg-white/90 p-4">
             <div className="mb-4 flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-sm font-semibold text-ink">规模与排放</h2>
@@ -153,7 +165,7 @@ export function CompareWorkspace({ rows, initialIds }: CompareWorkspaceProps) {
             </div>
           </section>
 
-          <section className="rounded-md border border-line bg-white/90">
+          <section className="min-w-0 rounded-md border border-line bg-white/90">
             <div className="flex flex-col gap-1 border-b border-line p-4 sm:flex-row sm:items-center sm:justify-between">
               <h2 className="text-sm font-semibold text-ink">指标表</h2>
               <p className="text-xs text-muted sm:hidden">左右滑动查看更多列</p>

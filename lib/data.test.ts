@@ -2,8 +2,10 @@ import { describe, expect, test } from "vitest";
 import {
   buildCompareRows,
   entityTypeLabel,
+  formatChineseReportText,
   generateChineseReport,
   getCompareSummary,
+  getFeaturedSearchResults,
   getPlantById,
   getUtilityById,
   searchEntities
@@ -46,6 +48,18 @@ describe("PUDL-like mock data access", () => {
     expect(report.title).toContain("投研简报");
     expect(report.sections.join("\n")).toContain("数据口径");
     expect(report.bullets.some((bullet) => bullet.includes("CO2"))).toBe(true);
+    expect(report.follow_up_questions).toHaveLength(4);
+    expect(report.data_disclaimer).toContain("样例数据");
+  });
+
+  test("formats a copy-ready Chinese delivery sample from a report", () => {
+    const report = generateChineseReport(["utility:nextera-energy"]);
+    const text = formatChineseReportText(report);
+
+    expect(text).toContain("中文交付样例");
+    expect(text).toContain("核心结论");
+    expect(text).toContain("后续调研问题");
+    expect(text).toContain(report.data_disclaimer);
   });
 
   test("summarizes selected comparison rows for sticky workflow summaries", () => {
@@ -63,5 +77,36 @@ describe("PUDL-like mock data access", () => {
     expect(entityTypeLabel("utility")).toBe("电力公司");
     expect(entityTypeLabel("plant")).toBe("电厂资产");
     expect(entityTypeLabel("plant", "short")).toBe("电厂");
+  });
+
+  test("provides a small set of card-ready featured sample objects", () => {
+    const featured = getFeaturedSearchResults();
+
+    expect(featured.length).toBeGreaterThanOrEqual(4);
+    expect(featured.length).toBeLessThanOrEqual(5);
+    expect(featured.some((item) => item.type === "utility")).toBe(true);
+    expect(featured.some((item) => item.type === "plant")).toBe(true);
+    expect(featured.every((item) => item.href && item.typed_id)).toBe(true);
+  });
+
+  test("keeps visible risks, opportunities, and data notes readable in Chinese", () => {
+    const records = [
+      getUtilityById("nextera-energy"),
+      getUtilityById("duke-energy"),
+      getUtilityById("dominion-energy"),
+      getPlantById("turkey-point"),
+      getPlantById("edwardsport"),
+      getPlantById("greensville"),
+      getPlantById("babcock-ranch-solar"),
+      getPlantById("wheatridge")
+    ].filter(Boolean);
+
+    const visibleNotes = records.flatMap((record) => [
+      ...record!.data_notes,
+      ...record!.risks,
+      ...record!.opportunities
+    ]);
+
+    expect(visibleNotes.join("\n")).not.toMatch(/[a-z]{3,}/);
   });
 });

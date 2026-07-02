@@ -116,6 +116,21 @@ export function listSearchableEntities(): SearchResult[] {
   ];
 }
 
+export function getFeaturedSearchResults(): SearchResult[] {
+  const featuredIds: TypedEntityId[] = [
+    "utility:nextera-energy",
+    "utility:duke-energy",
+    "plant:turkey-point",
+    "plant:edwardsport",
+    "plant:greensville"
+  ];
+  const byId = new Map(listSearchableEntities().map((entity) => [entity.typed_id, entity]));
+
+  return featuredIds
+    .map((typedId) => byId.get(typedId))
+    .filter((entity): entity is SearchResult => Boolean(entity));
+}
+
 export function searchEntities(query: string): SearchResult[] {
   const normalized = query.trim().toLowerCase();
   const entities = listSearchableEntities();
@@ -259,6 +274,8 @@ export function generateChineseReport(ids: string[]): ChineseReport {
   const lowestIntensity = rows.reduce((leader, item) =>
     item.co2_intensity_ton_per_mwh < leader.co2_intensity_ton_per_mwh ? item : leader
   );
+  const dataDisclaimer =
+    "当前为样例数据，用于展示产品格式和交付方式；正式交付会按客户问题人工核验公开来源，包括 PUDL、EIA、EPA 等数据源，不构成投资建议。";
 
   return {
     title: "美电洞察投研简报",
@@ -276,8 +293,43 @@ export function generateChineseReport(ids: string[]): ChineseReport {
         .join("；")}。`,
       "催化剂：数据中心负荷、容量市场价格、核电延寿、太阳能加储能项目投运、煤电退役审批，是未来 12-24 个月需要持续跟踪的变量。",
       "风险：利率维持高位会抬升项目融资成本；燃料价格波动和极端天气会影响客户账单；环保与退役负债可能改变自由现金流节奏。",
-      `数据口径：本页使用 PUDL-like mock 数据，字段贴近 utility_id_pudl、plant_id_eia、net_generation_mwh、CO2/SO2/NOx、heat_rate 等后续接入项；当前数值仅用于产品体验验证。`
+      "数据口径：本页为样例数据演示，用于说明交付格式；正式交付会核验 PUDL、EIA、EPA 等公开来源，并补充来源链接、时间口径和计算说明。"
     ],
+    follow_up_questions: [
+      `需要核验 ${highestEmitter.chinese_name} 近三年的燃料成本、退役计划和环保支出节奏。`,
+      `需要确认 ${lowestIntensity.chinese_name} 的低碳容量在目标市场中的收益来源和约束条件。`,
+      "需要补充所在州监管机制、容量市场规则和数据中心负荷增长证据。",
+      "需要把样例指标替换为正式公开来源，并保留来源链接、时间口径和计算说明。"
+    ],
+    data_disclaimer: dataDisclaimer,
     entities: rows
   };
+}
+
+export function formatChineseReportText(report: ChineseReport): string {
+  return [
+    `【中文交付样例】${report.title}`,
+    `生成时间：${new Date(report.generated_at).toLocaleString("zh-CN")}`,
+    `范围：${report.scope}`,
+    "",
+    "核心结论：",
+    ...report.bullets.map((bullet, index) => `${index + 1}. ${bullet}`),
+    "",
+    "对象对比：",
+    ...report.entities.map(
+      (entity) =>
+        `- ${entity.chinese_name}：${entity.fuel_mix_summary}，装机 ${formatNumber(
+          entity.capacity_mw
+        )} MW，CO2 强度 ${entity.co2_intensity_ton_per_mwh.toFixed(3)} 吨/MWh，风险 ${entity.risk_level}`
+    ),
+    "",
+    "分析段落：",
+    ...report.sections,
+    "",
+    "后续调研问题：",
+    ...report.follow_up_questions.map((question, index) => `${index + 1}. ${question}`),
+    "",
+    "数据口径说明：",
+    report.data_disclaimer
+  ].join("\n");
 }

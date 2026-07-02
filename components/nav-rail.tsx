@@ -1,18 +1,21 @@
 "use client";
 
 import clsx from "clsx";
-import { BarChart3, FileText, GitCompareArrows, Search, Zap } from "lucide-react";
+import { BarChart3, FileText, GitCompareArrows, Search, TableProperties, Zap } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const navItems = [
   { href: "/", label: "交付台", icon: Search },
+  { href: "/samples", label: "样例对象", icon: TableProperties },
   { href: "/compare", label: "对比", icon: GitCompareArrows },
   { href: "/report", label: "中文报告", icon: FileText }
 ];
 
 export function NavRail() {
   const pathname = usePathname();
+  const isSampleDetail =
+    pathname.startsWith("/utilities/") || pathname.startsWith("/plants/");
 
   return (
     <aside className="sticky top-0 z-20 border-b border-line bg-[#eef2ec]/95 backdrop-blur lg:h-screen lg:border-b-0 lg:border-r">
@@ -32,7 +35,12 @@ export function NavRail() {
         <nav className="flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+            const active =
+              item.href === "/"
+                ? pathname === "/"
+                : item.href === "/samples"
+                  ? pathname.startsWith("/samples") || isSampleDetail
+                  : pathname.startsWith(item.href);
 
             return (
               <Link

@@ -12,6 +12,8 @@ describe("paid delivery offers", () => {
       price: "¥1,999 起"
     });
     expect(offers.every((offer) => offer.deliverables.length >= 3)).toBe(true);
+    expect(offers.every((offer) => offer.customerInputs.length >= 2)).toBe(true);
+    expect(offers.every((offer) => offer.exampleQuestions.length >= 3)).toBe(true);
   });
 
   test("builds a copy-ready intake brief for manual payment and delivery", () => {

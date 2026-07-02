@@ -126,5 +126,7 @@ export type ChineseReport = {
   scope: string;
   bullets: string[];
   sections: string[];
+  follow_up_questions: string[];
+  data_disclaimer: string;
   entities: CompareRow[];
 };
